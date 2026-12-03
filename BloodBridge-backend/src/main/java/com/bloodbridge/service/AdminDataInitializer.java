@@ -11,45 +11,67 @@ import com.bloodbridge.repository.UserRepository;
 @Component
 public class AdminDataInitializer implements CommandLineRunner {
 
-    private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
+	private final UserRepository userRepository;
+	private final PasswordEncoder passwordEncoder;
 
-    @Value("${app.admin.email}")
-    private String adminEmail;
+	@Value("${app.admin.email}")
+	private String adminEmail;
 
-    @Value("${app.admin.password}")
-    private String adminPassword;
+	@Value("${app.admin.password}")
+	private String adminPassword;
 
-    @Value("${app.admin.phone}")
-    private String adminPhone;
+	@Value("${app.admin.phone}")
+	private String adminPhone;
 
-    public AdminDataInitializer(
-            UserRepository userRepository,
-            PasswordEncoder passwordEncoder) {
+	@Value("${app.admin.reset-password:false}")
+	private boolean resetAdminPassword;
 
-        this.userRepository = userRepository;
-        this.passwordEncoder = passwordEncoder;
-    }
+	public AdminDataInitializer(UserRepository userRepository, PasswordEncoder passwordEncoder) {
 
-    @Override
-    public void run(String... args) {
+		this.userRepository = userRepository;
+		this.passwordEncoder = passwordEncoder;
+	}
 
-        if (userRepository.existsByRole("ADMIN")) {
-            System.out.println("Admin account already exists.");
-            return;
-        }
+	@Override
+	public void run(String... args) {
 
-        User admin = new User();
+		User existingAdmin = userRepository.findByEmail(adminEmail).orElse(null);
 
-        admin.setFullName("BloodBridge Administrator");
-        admin.setEmail(adminEmail);
-        admin.setPassword(passwordEncoder.encode(adminPassword));
-        admin.setPhoneNumber(adminPhone);
-        admin.setRole("ADMIN");
-        admin.setAccountStatus("ACTIVE");
+		if (existingAdmin != null) {
 
-        userRepository.save(admin);
+			if (resetAdminPassword) {
 
-        System.out.println("Admin account created successfully.");
-    }
+				existingAdmin.setPassword(passwordEncoder.encode(adminPassword));
+
+				existingAdmin.setPhoneNumber(adminPhone);
+
+				userRepository.save(existingAdmin);
+
+				System.out.println("Admin password updated successfully.");
+
+			} else {
+				System.out.println("Admin account already exists.");
+			}
+
+			return;
+		}
+
+		if (userRepository.existsByRole("ADMIN")) {
+			System.out.println("Another admin account already exists. No duplicate created.");
+			return;
+		}
+
+		User admin = new User();
+
+		admin.setFullName("BloodBridge Administrator");
+		admin.setEmail(adminEmail);
+		admin.setPassword(passwordEncoder.encode(adminPassword));
+		admin.setPhoneNumber(adminPhone);
+		admin.setRole("ADMIN");
+		admin.setAccountStatus("ACTIVE");
+
+		userRepository.save(admin);
+
+		System.out.println("Admin account created successfully.");
+	}
 }

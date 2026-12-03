@@ -1,9 +1,11 @@
+import AppRouter from "./routes/AppRouter";
+import { AuthProvider } from "./context/AuthContext";
+
 function App() {
   return (
-    <div>
-      <h1>BloodBridge</h1>
-      <p>Connecting Hospitals. Empowering Donors. Saving Lives.</p>
-    </div>
+    <AuthProvider>
+      <AppRouter />
+    </AuthProvider>
   );
 }
 

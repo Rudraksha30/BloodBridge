@@ -1,20 +1,17 @@
 import { Navigate, Outlet } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function ProtectedRoute({ allowedRole }) {
-  const token = localStorage.getItem("bloodbridge-token");
-
-  const userData = JSON.parse(
-    localStorage.getItem("bloodbridge-user") || "null",
-  );
+  const { user, isAuthenticated } = useAuth();
 
   // Redirect users who are not logged in.
-  if (!token || !userData) {
+  if (!isAuthenticated || !user) {
     return <Navigate to="/login" replace />;
   }
 
-  // Prevent users from accessing another role's dashboard.
-  if (userData.role !== allowedRole) {
-    switch (userData.role) {
+  // Prevent access to another role's dashboard.
+  if (user.role !== allowedRole) {
+    switch (user.role) {
       case "DONOR":
         return <Navigate to="/donor/dashboard" replace />;
 

@@ -3,9 +3,11 @@ import { Link, useNavigate } from "react-router-dom";
 import { Mail, Lock } from "lucide-react";
 
 import { loginUser } from "../../services/authService";
+import { useAuth } from "../../context/AuthContext";
 
 function Login() {
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -38,27 +40,9 @@ function Login() {
         password: formData.password,
       });
 
-      // Make sure the backend returned a JWT token.
-      if (!response.token) {
-        setError("Login response did not contain an authentication token.");
-        return;
-      }
+      const userData = login(response);
 
-      // Save the JWT token for authenticated API requests.
-      localStorage.setItem("bloodbridge-token", response.token);
-
-      // Save the logged-in user's basic details.
-      const userData = {
-        userId: response.userId,
-        fullName: response.fullName,
-        email: response.email,
-        role: response.role,
-      };
-
-      localStorage.setItem("bloodbridge-user", JSON.stringify(userData));
-
-      // Navigate according to the user's role.
-      switch (response.role) {
+      switch (userData.role) {
         case "DONOR":
           navigate("/donor/dashboard");
           break;
@@ -72,14 +56,14 @@ function Login() {
           break;
 
         default:
-          localStorage.removeItem("bloodbridge-token");
-          localStorage.removeItem("bloodbridge-user");
           setError("Your account has an invalid role. Please contact support.");
+          break;
       }
     } catch (error) {
       const errorMessage =
         error.response?.data?.message ||
         error.response?.data?.error ||
+        error.message ||
         "Invalid email or password. Please try again.";
 
       setError(errorMessage);
