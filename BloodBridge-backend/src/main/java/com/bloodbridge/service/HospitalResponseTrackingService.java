@@ -87,6 +87,8 @@ public class HospitalResponseTrackingService {
                 donorResponse.getResponseStatus());
         response.setInvitedAt(donorResponse.getCreatedAt());
         response.setRespondedAt(donorResponse.getRespondedAt());
+        response.setNoShowStatus(donorResponse.getNoShowStatus());
+        response.setNoShowReportedAt(donorResponse.getNoShowReportedAt());
 
         if (donor.getLocality() != null) {
             response.setLocalityName(

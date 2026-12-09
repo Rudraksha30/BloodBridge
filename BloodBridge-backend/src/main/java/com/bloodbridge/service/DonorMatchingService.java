@@ -2,6 +2,7 @@ package com.bloodbridge.service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
@@ -14,6 +15,7 @@ import com.bloodbridge.dto.PotentialDonorResponse;
 import com.bloodbridge.entity.BloodRequest;
 import com.bloodbridge.entity.Donor;
 import com.bloodbridge.entity.Hospital;
+import com.bloodbridge.entity.Locality;
 import com.bloodbridge.repository.BloodRequestRepository;
 import com.bloodbridge.repository.DonorRepository;
 import com.bloodbridge.repository.HospitalRepository;
@@ -24,6 +26,11 @@ public class DonorMatchingService {
     private final DonorRepository donorRepository;
     private final BloodRequestRepository bloodRequestRepository;
     private final HospitalRepository hospitalRepository;
+
+    private static final double EARTH_RADIUS_KM = 6371.0;
+
+    private static final List<Double> ALLOWED_RADII =
+            List.of(5.0, 10.0, 15.0, 25.0, 50.0);
 
     public DonorMatchingService(
             DonorRepository donorRepository,
@@ -48,7 +55,16 @@ public class DonorMatchingService {
 
     @Transactional(readOnly = true)
     public List<PotentialDonorResponse> findPotentialDonors(
-            String email, Long requestId) {
+            String email,
+            Long requestId,
+            double radiusKm) {
+
+        if (!ALLOWED_RADII.contains(radiusKm)) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Invalid search radius. Choose 5, 10, 15, 25 or 50 km."
+            );
+        }
 
         Hospital hospital = hospitalRepository.findByUser_Email(email)
                 .orElseThrow(() -> new ResponseStatusException(
@@ -97,6 +113,15 @@ public class DonorMatchingService {
             );
         }
 
+        Locality hospitalLocality = hospital.getLocality();
+
+        if (!hasCoordinates(hospitalLocality)) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Your hospital locality does not have valid coordinates. Please update its location."
+            );
+        }
+
         List<String> compatibleGroups =
                 BLOOD_GROUP_MATCHES.get(bloodRequest.getBloodGroup());
 
@@ -115,37 +140,127 @@ public class DonorMatchingService {
             LocalDate.now()
         );
 
+        double hospitalLatitude =
+                hospitalLocality.getLatitude().doubleValue();
+
+        double hospitalLongitude =
+                hospitalLocality.getLongitude().doubleValue();
+
         return donors.stream()
-                .map(this::convertToResponse)
+                .map(donor -> convertToResponse(
+                    donor,
+                    hospitalLatitude,
+                    hospitalLongitude,
+                    radiusKm
+                ))
+                .sorted(
+                    Comparator.comparing(
+                        PotentialDonorResponse::getWithinSearchRadius,
+                        Comparator.reverseOrder()
+                    ).thenComparing(
+                        response -> response.getDistanceKm() == null
+                                ? Double.MAX_VALUE
+                                : response.getDistanceKm()
+                    )
+                )
                 .toList();
     }
 
-    private PotentialDonorResponse convertToResponse(Donor donor) {
+    private PotentialDonorResponse convertToResponse(
+            Donor donor,
+            double hospitalLatitude,
+            double hospitalLongitude,
+            double radiusKm) {
 
         PotentialDonorResponse response = new PotentialDonorResponse();
 
         response.setDonorId(donor.getDonorId());
         response.setBloodGroup(donor.getBloodGroup());
 
-        if (donor.getLocality() != null) {
+        Locality donorLocality = donor.getLocality();
+
+        if (donorLocality != null) {
+
             response.setLocalityName(
-                donor.getLocality().getLocalityName()
+                donorLocality.getLocalityName()
             );
 
-            if (donor.getLocality().getCity() != null) {
+            if (donorLocality.getCity() != null) {
+
                 response.setCityName(
-                    donor.getLocality().getCity().getCityName()
+                    donorLocality.getCity().getCityName()
                 );
 
-                if (donor.getLocality().getCity().getState() != null) {
+                if (donorLocality.getCity().getState() != null) {
                     response.setStateName(
-                        donor.getLocality().getCity()
-                             .getState().getStateName()
+                        donorLocality.getCity()
+                                .getState().getStateName()
                     );
                 }
             }
         }
 
+        if (hasCoordinates(donorLocality)) {
+
+            double distance = calculateDistance(
+                hospitalLatitude,
+                hospitalLongitude,
+                donorLocality.getLatitude().doubleValue(),
+                donorLocality.getLongitude().doubleValue()
+            );
+
+            response.setDistanceKm(
+                Math.round(distance * 10.0) / 10.0
+            );
+
+            response.setWithinSearchRadius(distance <= radiusKm);
+
+        } else {
+
+            response.setDistanceKm(null);
+            response.setWithinSearchRadius(false);
+        }
+
         return response;
+    }
+
+    private boolean hasCoordinates(Locality locality) {
+
+        return locality != null
+                && locality.getLatitude() != null
+                && locality.getLongitude() != null
+                && locality.getLatitude().doubleValue() >= -90
+                && locality.getLatitude().doubleValue() <= 90
+                && locality.getLongitude().doubleValue() >= -180
+                && locality.getLongitude().doubleValue() <= 180;
+    }
+
+    private double calculateDistance(
+            double latitude1,
+            double longitude1,
+            double latitude2,
+            double longitude2) {
+
+        double lat1 = Math.toRadians(latitude1);
+        double lat2 = Math.toRadians(latitude2);
+
+        double deltaLatitude =
+                Math.toRadians(latitude2 - latitude1);
+
+        double deltaLongitude =
+                Math.toRadians(longitude2 - longitude1);
+
+        double a = Math.sin(deltaLatitude / 2)
+                * Math.sin(deltaLatitude / 2)
+                + Math.cos(lat1) * Math.cos(lat2)
+                * Math.sin(deltaLongitude / 2)
+                * Math.sin(deltaLongitude / 2);
+
+        double c = 2 * Math.atan2(
+                Math.sqrt(a),
+                Math.sqrt(1 - a)
+        );
+
+        return EARTH_RADIUS_KM * c;
     }
 }

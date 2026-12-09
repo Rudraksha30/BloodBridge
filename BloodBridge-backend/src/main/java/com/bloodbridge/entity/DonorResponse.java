@@ -7,102 +7,126 @@ import java.time.LocalDateTime;
 @Table(name = "donor_responses")
 public class DonorResponse {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "response_id")
-	private Long responseId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "response_id")
+    private Long responseId;
 
-	@ManyToOne
-	@JoinColumn(name = "request_id", nullable = false)
-	private BloodRequest bloodRequest;
+    @ManyToOne
+    @JoinColumn(name = "request_id", nullable = false)
+    private BloodRequest bloodRequest;
 
-	@ManyToOne
-	@JoinColumn(name = "donor_id", nullable = false)
-	private Donor donor;
+    @ManyToOne
+    @JoinColumn(name = "donor_id", nullable = false)
+    private Donor donor;
 
-	@Column(name = "response_status", length = 30, nullable = false)
-	private String responseStatus = "PENDING";
+    @Column(name = "response_status", length = 30, nullable = false)
+    private String responseStatus = "PENDING";
 
-	@Column(name = "responded_at")
-	private LocalDateTime respondedAt;
+    @Column(name = "responded_at")
+    private LocalDateTime respondedAt;
 
-	@Column(name = "arrival_time")
-	private LocalDateTime arrivalTime;
+    @Column(name = "arrival_time")
+    private LocalDateTime arrivalTime;
 
-	@Column(name = "created_at")
-	private LocalDateTime createdAt;
+    // No-show tracking
 
-	@Column(name = "updated_at")
-	private LocalDateTime updatedAt;
+    @Column(name = "no_show_status", length = 30, nullable = false)
+    private String noShowStatus = "NONE";
 
-	// Automatically set timestamps
+    @Column(name = "no_show_reported_at")
+    private LocalDateTime noShowReportedAt;
 
-	@PrePersist
-	protected void onCreate() {
-		createdAt = LocalDateTime.now();
-		updatedAt = LocalDateTime.now();
-	}
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
 
-	@PreUpdate
-	protected void onUpdate() {
-		updatedAt = LocalDateTime.now();
-	}
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
 
-	// Getters and Setters
+    // Automatically set timestamps
 
-	public Long getResponseId() {
-		return responseId;
-	}
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
 
-	public void setResponseId(Long responseId) {
-		this.responseId = responseId;
-	}
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 
-	public BloodRequest getBloodRequest() {
-		return bloodRequest;
-	}
+    // Getters and Setters
 
-	public void setBloodRequest(BloodRequest bloodRequest) {
-		this.bloodRequest = bloodRequest;
-	}
+    public Long getResponseId() {
+        return responseId;
+    }
 
-	public Donor getDonor() {
-		return donor;
-	}
+    public void setResponseId(Long responseId) {
+        this.responseId = responseId;
+    }
 
-	public void setDonor(Donor donor) {
-		this.donor = donor;
-	}
+    public BloodRequest getBloodRequest() {
+        return bloodRequest;
+    }
 
-	public String getResponseStatus() {
-		return responseStatus;
-	}
+    public void setBloodRequest(BloodRequest bloodRequest) {
+        this.bloodRequest = bloodRequest;
+    }
 
-	public void setResponseStatus(String responseStatus) {
-		this.responseStatus = responseStatus;
-	}
+    public Donor getDonor() {
+        return donor;
+    }
 
-	public LocalDateTime getRespondedAt() {
-		return respondedAt;
-	}
+    public void setDonor(Donor donor) {
+        this.donor = donor;
+    }
 
-	public void setRespondedAt(LocalDateTime respondedAt) {
-		this.respondedAt = respondedAt;
-	}
+    public String getResponseStatus() {
+        return responseStatus;
+    }
 
-	public LocalDateTime getArrivalTime() {
-		return arrivalTime;
-	}
+    public void setResponseStatus(String responseStatus) {
+        this.responseStatus = responseStatus;
+    }
 
-	public void setArrivalTime(LocalDateTime arrivalTime) {
-		this.arrivalTime = arrivalTime;
-	}
+    public LocalDateTime getRespondedAt() {
+        return respondedAt;
+    }
 
-	public LocalDateTime getCreatedAt() {
-		return createdAt;
-	}
+    public void setRespondedAt(LocalDateTime respondedAt) {
+        this.respondedAt = respondedAt;
+    }
 
-	public LocalDateTime getUpdatedAt() {
-		return updatedAt;
-	}
+    public LocalDateTime getArrivalTime() {
+        return arrivalTime;
+    }
+
+    public void setArrivalTime(LocalDateTime arrivalTime) {
+        this.arrivalTime = arrivalTime;
+    }
+
+    public String getNoShowStatus() {
+        return noShowStatus;
+    }
+
+    public void setNoShowStatus(String noShowStatus) {
+        this.noShowStatus = noShowStatus;
+    }
+
+    public LocalDateTime getNoShowReportedAt() {
+        return noShowReportedAt;
+    }
+
+    public void setNoShowReportedAt(LocalDateTime noShowReportedAt) {
+        this.noShowReportedAt = noShowReportedAt;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
 }

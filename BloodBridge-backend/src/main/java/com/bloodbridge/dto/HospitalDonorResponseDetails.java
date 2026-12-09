@@ -4,85 +4,105 @@ import java.time.LocalDateTime;
 
 public class HospitalDonorResponseDetails {
 
-    private Long responseId;
-    private Long donorId;
-    private String donorName;
-    private String donorBloodGroup;
-    private String localityName;
-    private String cityName;
-    private String responseStatus;
-    private LocalDateTime invitedAt;
-    private LocalDateTime respondedAt;
+	private Long responseId;
+	private Long donorId;
+	private String donorName;
+	private String donorBloodGroup;
+	private String localityName;
+	private String cityName;
+	private String responseStatus;
+	private LocalDateTime invitedAt;
+	private LocalDateTime respondedAt;
 
-    public Long getResponseId() {
-        return responseId;
-    }
+	// No-show tracking
+	private String noShowStatus;
+	private LocalDateTime noShowReportedAt;
 
-    public void setResponseId(Long responseId) {
-        this.responseId = responseId;
-    }
+	public Long getResponseId() {
+		return responseId;
+	}
 
-    public Long getDonorId() {
-        return donorId;
-    }
+	public void setResponseId(Long responseId) {
+		this.responseId = responseId;
+	}
 
-    public void setDonorId(Long donorId) {
-        this.donorId = donorId;
-    }
+	public Long getDonorId() {
+		return donorId;
+	}
 
-    public String getDonorName() {
-        return donorName;
-    }
+	public void setDonorId(Long donorId) {
+		this.donorId = donorId;
+	}
 
-    public void setDonorName(String donorName) {
-        this.donorName = donorName;
-    }
+	public String getDonorName() {
+		return donorName;
+	}
 
-    public String getDonorBloodGroup() {
-        return donorBloodGroup;
-    }
+	public void setDonorName(String donorName) {
+		this.donorName = donorName;
+	}
 
-    public void setDonorBloodGroup(String donorBloodGroup) {
-        this.donorBloodGroup = donorBloodGroup;
-    }
+	public String getDonorBloodGroup() {
+		return donorBloodGroup;
+	}
 
-    public String getLocalityName() {
-        return localityName;
-    }
+	public void setDonorBloodGroup(String donorBloodGroup) {
+		this.donorBloodGroup = donorBloodGroup;
+	}
 
-    public void setLocalityName(String localityName) {
-        this.localityName = localityName;
-    }
+	public String getLocalityName() {
+		return localityName;
+	}
 
-    public String getCityName() {
-        return cityName;
-    }
+	public void setLocalityName(String localityName) {
+		this.localityName = localityName;
+	}
 
-    public void setCityName(String cityName) {
-        this.cityName = cityName;
-    }
+	public String getCityName() {
+		return cityName;
+	}
 
-    public String getResponseStatus() {
-        return responseStatus;
-    }
+	public void setCityName(String cityName) {
+		this.cityName = cityName;
+	}
 
-    public void setResponseStatus(String responseStatus) {
-        this.responseStatus = responseStatus;
-    }
+	public String getResponseStatus() {
+		return responseStatus;
+	}
 
-    public LocalDateTime getInvitedAt() {
-        return invitedAt;
-    }
+	public void setResponseStatus(String responseStatus) {
+		this.responseStatus = responseStatus;
+	}
 
-    public void setInvitedAt(LocalDateTime invitedAt) {
-        this.invitedAt = invitedAt;
-    }
+	public LocalDateTime getInvitedAt() {
+		return invitedAt;
+	}
 
-    public LocalDateTime getRespondedAt() {
-        return respondedAt;
-    }
+	public void setInvitedAt(LocalDateTime invitedAt) {
+		this.invitedAt = invitedAt;
+	}
 
-    public void setRespondedAt(LocalDateTime respondedAt) {
-        this.respondedAt = respondedAt;
-    }
+	public LocalDateTime getRespondedAt() {
+		return respondedAt;
+	}
+
+	public void setRespondedAt(LocalDateTime respondedAt) {
+		this.respondedAt = respondedAt;
+	}
+
+	public String getNoShowStatus() {
+		return noShowStatus;
+	}
+
+	public void setNoShowStatus(String noShowStatus) {
+		this.noShowStatus = noShowStatus;
+	}
+
+	public LocalDateTime getNoShowReportedAt() {
+		return noShowReportedAt;
+	}
+
+	public void setNoShowReportedAt(LocalDateTime noShowReportedAt) {
+		this.noShowReportedAt = noShowReportedAt;
+	}
 }

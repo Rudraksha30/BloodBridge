@@ -8,6 +8,9 @@ public class PotentialDonorResponse {
     private String cityName;
     private String stateName;
 
+    private Double distanceKm;
+    private Boolean withinSearchRadius;
+
     public Long getDonorId() {
         return donorId;
     }
@@ -46,5 +49,21 @@ public class PotentialDonorResponse {
 
     public void setStateName(String stateName) {
         this.stateName = stateName;
+    }
+
+    public Double getDistanceKm() {
+        return distanceKm;
+    }
+
+    public void setDistanceKm(Double distanceKm) {
+        this.distanceKm = distanceKm;
+    }
+
+    public Boolean getWithinSearchRadius() {
+        return withinSearchRadius;
+    }
+
+    public void setWithinSearchRadius(Boolean withinSearchRadius) {
+        this.withinSearchRadius = withinSearchRadius;
     }
 }

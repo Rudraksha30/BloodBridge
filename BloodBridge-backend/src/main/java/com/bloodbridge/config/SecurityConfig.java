@@ -2,7 +2,6 @@ package com.bloodbridge.config;
 
 import java.util.List;
 
-
 import jakarta.servlet.DispatcherType;
 
 import org.springframework.context.annotation.Bean;
@@ -23,77 +22,74 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtGra
 @Configuration
 public class SecurityConfig {
 
-    @Bean
-    public JwtAuthenticationConverter jwtAuthenticationConverter() {
+	@Bean
+	public JwtAuthenticationConverter jwtAuthenticationConverter() {
 
-        JwtGrantedAuthoritiesConverter authoritiesConverter = new JwtGrantedAuthoritiesConverter();
+		JwtGrantedAuthoritiesConverter authoritiesConverter = new JwtGrantedAuthoritiesConverter();
 
-        authoritiesConverter.setAuthoritiesClaimName("role");
-        authoritiesConverter.setAuthorityPrefix("ROLE_");
+		authoritiesConverter.setAuthoritiesClaimName("role");
+		authoritiesConverter.setAuthorityPrefix("ROLE_");
 
-        JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
+		JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
 
-        converter.setJwtGrantedAuthoritiesConverter(authoritiesConverter);
+		converter.setJwtGrantedAuthoritiesConverter(authoritiesConverter);
 
-        return converter;
-    }
+		return converter;
+	}
 
-    // Configure CORS to allow requests from the React frontend
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
+	// Configure CORS to allow requests from the React frontend
+	@Bean
+	public CorsConfigurationSource corsConfigurationSource() {
 
-        CorsConfiguration configuration = new CorsConfiguration();
+		CorsConfiguration configuration = new CorsConfiguration();
+		configuration.setAllowedOrigins(List.of("http://localhost:5173"));
+		configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+		configuration.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+		configuration.setAllowCredentials(false);
+		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+		source.registerCorsConfiguration("/**", configuration);
+		return source;
+	}
 
-        configuration.setAllowedOrigins(List.of("http://localhost:5173"));
+	@Bean
+	public SecurityFilterChain securityFilterChain(HttpSecurity http,
+			JwtAuthenticationConverter jwtAuthenticationConverter) throws Exception {
 
-        configuration.setAllowedMethods(
-                List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+		http.cors(cors -> cors.configurationSource(corsConfigurationSource()))
 
-        configuration.setAllowedHeaders(
-                List.of("Authorization", "Content-Type"));
+				.csrf(csrf -> csrf.disable())
 
-        configuration.setAllowCredentials(false);
+				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+				.authorizeHttpRequests(auth -> auth.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+						.requestMatchers("/error").permitAll()
 
-        source.registerCorsConfiguration("/**", configuration);
+						.requestMatchers("/api/auth/**").permitAll()
 
-        return source;
-    }
+						// Public location dropdown endpoints
+						.requestMatchers(HttpMethod.GET, "/api/locations/**").permitAll()
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http,
-            JwtAuthenticationConverter jwtAuthenticationConverter) throws Exception {
+						// Role-based access
+						.requestMatchers("/api/donors/**").hasRole("DONOR").requestMatchers("/api/hospitals/**")
+						.hasRole("HOSPITAL").requestMatchers("/api/admin/**").hasRole("ADMIN")
+						.requestMatchers("/api/blood-requests/**").hasRole("HOSPITAL")
 
-        http
-                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+						// Donation endpoints
+						.requestMatchers(HttpMethod.POST, "/api/donations/complete/**").hasRole("HOSPITAL")
+						.requestMatchers(HttpMethod.GET, "/api/donations/history").hasRole("DONOR")
+						.requestMatchers("/api/donations/**").denyAll()
+						
+						// Certificate download
+						.requestMatchers("/api/certificates/**").hasRole("DONOR")
+						
+						.requestMatchers("/api/score-history/**").hasRole("DONOR")
+						.requestMatchers("/api/notifications/**")
+						.hasAnyRole("DONOR", "HOSPITAL", "ADMIN")
+						.anyRequest().authenticated())
 
-                .csrf(csrf -> csrf.disable())
+				.oauth2ResourceServer(
+						oauth2 -> oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter)));
 
-                .sessionManagement(session ->
-                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-
-                .authorizeHttpRequests(auth -> auth
-                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                        .requestMatchers("/error").permitAll()
-
-                        .requestMatchers("/api/auth/**").permitAll()
-
-                        // Public location dropdown endpoints
-                        .requestMatchers(HttpMethod.GET, "/api/locations/**").permitAll()
-
-                        // Role-based access
-                        .requestMatchers("/api/donors/**").hasRole("DONOR")
-                        .requestMatchers("/api/hospitals/**").hasRole("HOSPITAL")
-                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/api/blood-requests/**").hasRole("HOSPITAL")
-
-                        .anyRequest().authenticated())
-
-                .oauth2ResourceServer(
-                        oauth2 -> oauth2.jwt(
-                                jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter)));
-
-        return http.build();
-    }
+		return http.build();
+	}
 }

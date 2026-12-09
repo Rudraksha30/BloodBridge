@@ -1,5 +1,7 @@
 package com.bloodbridge.controller;
 
+import java.util.List;
+
 import jakarta.validation.Valid;
 
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -11,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.bloodbridge.dto.DonorAvailabilityRequest;
+import com.bloodbridge.dto.DonorBadgeResponse;
 import com.bloodbridge.dto.DonorProfileResponse;
 import com.bloodbridge.service.DonorService;
 
@@ -49,5 +52,12 @@ public class DonorController {
                 email,
                 request.getAvailabilityStatus()
         );
+    }
+
+    @GetMapping("/badges")
+    public List<DonorBadgeResponse> getMyBadges(
+            @AuthenticationPrincipal Jwt jwt) {
+
+        return donorService.getMyBadges(jwt.getSubject());
     }
 }

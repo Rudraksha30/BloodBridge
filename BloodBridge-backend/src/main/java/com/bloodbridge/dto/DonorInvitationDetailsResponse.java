@@ -4,103 +4,112 @@ import java.time.LocalDateTime;
 
 public class DonorInvitationDetailsResponse {
 
-    private Long responseId;
-    private Long requestId;
-    private String hospitalName;
-    private String hospitalAddress;
-    private String bloodGroup;
-    private Integer unitsRequired;
-    private String priority;
-    private LocalDateTime requiredBy;
-    private String responseStatus;
-    private LocalDateTime createdAt;
-    private LocalDateTime respondedAt;
+	private Long responseId;
+	private Long requestId;
+	private String hospitalName;
+	private String hospitalAddress;
+	private String hospitalPhoneNumber;
+	private String bloodGroup;
+	private Integer unitsRequired;
+	private String priority;
+	private LocalDateTime requiredBy;
+	private String responseStatus;
+	private LocalDateTime createdAt;
+	private LocalDateTime respondedAt;
 
-    public Long getResponseId() {
-        return responseId;
-    }
+	public Long getResponseId() {
+		return responseId;
+	}
 
-    public void setResponseId(Long responseId) {
-        this.responseId = responseId;
-    }
+	public void setResponseId(Long responseId) {
+		this.responseId = responseId;
+	}
 
-    public Long getRequestId() {
-        return requestId;
-    }
+	public Long getRequestId() {
+		return requestId;
+	}
 
-    public void setRequestId(Long requestId) {
-        this.requestId = requestId;
-    }
+	public void setRequestId(Long requestId) {
+		this.requestId = requestId;
+	}
 
-    public String getHospitalName() {
-        return hospitalName;
-    }
+	public String getHospitalName() {
+		return hospitalName;
+	}
 
-    public void setHospitalName(String hospitalName) {
-        this.hospitalName = hospitalName;
-    }
+	public void setHospitalName(String hospitalName) {
+		this.hospitalName = hospitalName;
+	}
 
-    public String getHospitalAddress() {
-        return hospitalAddress;
-    }
+	public String getHospitalAddress() {
+		return hospitalAddress;
+	}
 
-    public void setHospitalAddress(String hospitalAddress) {
-        this.hospitalAddress = hospitalAddress;
-    }
+	public void setHospitalAddress(String hospitalAddress) {
+		this.hospitalAddress = hospitalAddress;
+	}
 
-    public String getBloodGroup() {
-        return bloodGroup;
-    }
+	public String getHospitalPhoneNumber() {
+		return hospitalPhoneNumber;
+	}
 
-    public void setBloodGroup(String bloodGroup) {
-        this.bloodGroup = bloodGroup;
-    }
+	public void setHospitalPhoneNumber(String hospitalPhoneNumber) {
+		this.hospitalPhoneNumber = hospitalPhoneNumber;
+	}
 
-    public Integer getUnitsRequired() {
-        return unitsRequired;
-    }
+	public String getBloodGroup() {
+		return bloodGroup;
+	}
 
-    public void setUnitsRequired(Integer unitsRequired) {
-        this.unitsRequired = unitsRequired;
-    }
+	public void setBloodGroup(String bloodGroup) {
+		this.bloodGroup = bloodGroup;
+	}
 
-    public String getPriority() {
-        return priority;
-    }
+	public Integer getUnitsRequired() {
+		return unitsRequired;
+	}
 
-    public void setPriority(String priority) {
-        this.priority = priority;
-    }
+	public void setUnitsRequired(Integer unitsRequired) {
+		this.unitsRequired = unitsRequired;
+	}
 
-    public LocalDateTime getRequiredBy() {
-        return requiredBy;
-    }
+	public String getPriority() {
+		return priority;
+	}
 
-    public void setRequiredBy(LocalDateTime requiredBy) {
-        this.requiredBy = requiredBy;
-    }
+	public void setPriority(String priority) {
+		this.priority = priority;
+	}
 
-    public String getResponseStatus() {
-        return responseStatus;
-    }
+	public LocalDateTime getRequiredBy() {
+		return requiredBy;
+	}
 
-    public void setResponseStatus(String responseStatus) {
-        this.responseStatus = responseStatus;
-    }
+	public void setRequiredBy(LocalDateTime requiredBy) {
+		this.requiredBy = requiredBy;
+	}
 
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
+	public String getResponseStatus() {
+		return responseStatus;
+	}
 
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
+	public void setResponseStatus(String responseStatus) {
+		this.responseStatus = responseStatus;
+	}
 
-    public LocalDateTime getRespondedAt() {
-        return respondedAt;
-    }
+	public LocalDateTime getCreatedAt() {
+		return createdAt;
+	}
 
-    public void setRespondedAt(LocalDateTime respondedAt) {
-        this.respondedAt = respondedAt;
-    }
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
+
+	public LocalDateTime getRespondedAt() {
+		return respondedAt;
+	}
+
+	public void setRespondedAt(LocalDateTime respondedAt) {
+		this.respondedAt = respondedAt;
+	}
 }
