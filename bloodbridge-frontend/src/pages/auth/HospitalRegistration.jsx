@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 
 import LocationSelector from "../../components/common/LocationSelector";
 import { registerHospital } from "../../services/authService";
@@ -27,11 +28,45 @@ function HospitalRegistration() {
   const [loading, setLoading] = useState(false);
   const [formError, setFormError] = useState("");
 
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
   const [fieldErrors, setFieldErrors] = useState({
+    fullName: "",
+    email: "",
+    phoneNumber: "",
     password: "",
     confirmPassword: "",
     localityId: "",
   });
+
+  function validateFullName(fullName) {
+    const trimmedName = fullName.trim();
+
+    if (trimmedName.length < 4) {
+      return "Name must be at least 4 characters.";
+    }
+
+    if (!/^[A-Za-z]+(?:\s+[A-Za-z]+)*$/.test(trimmedName)) {
+      return "Name can contain only letters and spaces.";
+    }
+
+    return "";
+  }
+
+  function validatePhoneNumber(phoneNumber) {
+    if (!phoneNumber) {
+      return "Phone number is required.";
+    }
+
+    const phonePattern = /^[6-9][0-9]{9}$/;
+
+    if (!phonePattern.test(phoneNumber)) {
+      return "Enter a valid 10-digit Indian mobile number starting with 6–9.";
+    }
+
+    return "";
+  }
 
   function validatePassword(password) {
     const passwordPattern =
@@ -58,6 +93,20 @@ function HospitalRegistration() {
 
     setFormError("");
 
+    if (name === "fullName") {
+      setFieldErrors((previousErrors) => ({
+        ...previousErrors,
+        fullName: value ? validateFullName(value) : "",
+      }));
+    }
+
+    if (name === "phoneNumber") {
+      setFieldErrors((previousErrors) => ({
+        ...previousErrors,
+        phoneNumber: value ? validatePhoneNumber(value) : "",
+      }));
+    }
+
     if (name === "password") {
       setFieldErrors((previousErrors) => ({
         ...previousErrors,
@@ -76,6 +125,27 @@ function HospitalRegistration() {
           value !== formData.password ? "Passwords do not match." : "",
       }));
     }
+
+    if (name === "email") {
+      setFieldErrors((previousErrors) => ({
+        ...previousErrors,
+        email: "",
+      }));
+    }
+  }
+
+  function handleFullNameBlur() {
+    setFieldErrors((previousErrors) => ({
+      ...previousErrors,
+      fullName: validateFullName(formData.fullName),
+    }));
+  }
+
+  function handlePhoneNumberBlur() {
+    setFieldErrors((previousErrors) => ({
+      ...previousErrors,
+      phoneNumber: validatePhoneNumber(formData.phoneNumber),
+    }));
   }
 
   function handlePasswordBlur() {
@@ -100,6 +170,8 @@ function HospitalRegistration() {
 
     setFormError("");
 
+    const fullNameError = validateFullName(formData.fullName);
+    const phoneNumberError = validatePhoneNumber(formData.phoneNumber);
     const passwordError = validatePassword(formData.password);
 
     const confirmPasswordError =
@@ -111,18 +183,27 @@ function HospitalRegistration() {
       ? "Please select the hospital locality."
       : "";
 
-    setFieldErrors({
+    setFieldErrors((previousErrors) => ({
+      ...previousErrors,
+      fullName: fullNameError,
+      phoneNumber: phoneNumberError,
       password: passwordError,
       confirmPassword: confirmPasswordError,
       localityId: localityError,
-    });
+    }));
 
-    if (passwordError || confirmPasswordError || localityError) {
+    if (
+      fullNameError ||
+      phoneNumberError ||
+      passwordError ||
+      confirmPasswordError ||
+      localityError
+    ) {
       return;
     }
 
     const hospitalData = {
-      fullName: formData.fullName,
+      fullName: formData.fullName.trim(),
       email: formData.email,
       password: formData.password,
       phoneNumber: formData.phoneNumber,
@@ -147,7 +228,6 @@ function HospitalRegistration() {
           "Hospital registration successful. Awaiting admin verification.",
       );
 
-      // Hospitals must log in separately after registration.
       navigate("/login");
     } catch (error) {
       const errorMessage =
@@ -160,6 +240,7 @@ function HospitalRegistration() {
         errorMessage.toLowerCase().includes("already exists")
       ) {
         setFormError("");
+
         setFieldErrors((previousErrors) => ({
           ...previousErrors,
           email: errorMessage,
@@ -171,6 +252,26 @@ function HospitalRegistration() {
       setLoading(false);
     }
   }
+
+  const passwordToggleStyle = {
+    position: "absolute",
+    right: "12px",
+    top: "50%",
+    transform: "translateY(-50%)",
+    background: "none",
+    border: "none",
+    padding: "4px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    cursor: "pointer",
+    color: "#777",
+  };
+
+  const passwordInputStyle = {
+    width: "100%",
+    paddingRight: "42px",
+  };
 
   return (
     <div className="auth-page">
@@ -190,10 +291,14 @@ function HospitalRegistration() {
             name="fullName"
             value={formData.fullName}
             onChange={handleChange}
+            onBlur={handleFullNameBlur}
             maxLength="100"
             placeholder="Enter contact person's name"
             required
           />
+          {fieldErrors.fullName && (
+            <p className="field-error">{fieldErrors.fullName}</p>
+          )}
 
           <label>Account Email</label>
           <input
@@ -215,37 +320,79 @@ function HospitalRegistration() {
             name="phoneNumber"
             value={formData.phoneNumber}
             onChange={handleChange}
-            pattern="[0-9]{10,15}"
-            title="Enter 10 to 15 digits without spaces."
+            onBlur={handlePhoneNumberBlur}
+            maxLength="10"
+            inputMode="numeric"
+            pattern="[6-9][0-9]{9}"
+            title="Enter a valid 10-digit Indian mobile number starting with 6–9."
             placeholder="Enter contact number"
             required
           />
+          {fieldErrors.phoneNumber && (
+            <p className="field-error">{fieldErrors.phoneNumber}</p>
+          )}
 
           <label>Password</label>
-          <input
-            type="password"
-            name="password"
-            value={formData.password}
-            onChange={handleChange}
-            onBlur={handlePasswordBlur}
-            maxLength="100"
-            placeholder="Create a password"
-            required
-          />
+          <div style={{ position: "relative", width: "100%" }}>
+            <input
+              type={showPassword ? "text" : "password"}
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              onBlur={handlePasswordBlur}
+              maxLength="100"
+              placeholder="Create a password"
+              style={passwordInputStyle}
+              required
+            />
+
+            <button
+              type="button"
+              style={passwordToggleStyle}
+              onClick={() => setShowPassword((previous) => !previous)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              title={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+
           {fieldErrors.password && (
             <p className="field-error">{fieldErrors.password}</p>
           )}
 
           <label>Confirm Password</label>
-          <input
-            type="password"
-            name="confirmPassword"
-            value={formData.confirmPassword}
-            onChange={handleChange}
-            onBlur={handleConfirmPasswordBlur}
-            placeholder="Re-enter your password"
-            required
-          />
+          <div style={{ position: "relative", width: "100%" }}>
+            <input
+              type={showConfirmPassword ? "text" : "password"}
+              name="confirmPassword"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              onBlur={handleConfirmPasswordBlur}
+              placeholder="Re-enter your password"
+              style={passwordInputStyle}
+              required
+            />
+
+            <button
+              type="button"
+              style={passwordToggleStyle}
+              onClick={() => setShowConfirmPassword((previous) => !previous)}
+              aria-label={
+                showConfirmPassword
+                  ? "Hide confirm password"
+                  : "Show confirm password"
+              }
+              title={
+                showConfirmPassword
+                  ? "Hide confirm password"
+                  : "Show confirm password"
+              }
+            >
+              {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+
           {fieldErrors.confirmPassword && (
             <p className="field-error">{fieldErrors.confirmPassword}</p>
           )}

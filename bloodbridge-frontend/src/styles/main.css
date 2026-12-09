@@ -86,9 +86,6 @@ body {
   font-size: 14px;
 }
 
-
-
-
 /* Home Page */
 .hero-section {
   display: flex;
@@ -253,7 +250,6 @@ body {
   margin-bottom: 25px;
 }
 
-
 /* About and Contact Pages */
 
 .info-hero {
@@ -279,8 +275,6 @@ body {
   color: #666666;
   line-height: 1.7;
 }
-
-
 
 /* About Page */
 .about-content {
@@ -329,8 +323,6 @@ body {
   line-height: 1.6;
   font-size: 14px;
 }
-
-
 
 /* Contact Page */
 .contact-content {
@@ -404,10 +396,6 @@ body {
   align-self: flex-start;
   margin-top: 10px;
 }
-
-
-
-
 
 /* Authentication Pages */
 .auth-page {
@@ -520,9 +508,6 @@ body {
   text-decoration: none;
 }
 
-
-
-
 /* Registration Choice */
 .role-cards {
   display: grid;
@@ -563,7 +548,6 @@ body {
   border-radius: 6px;
   font-weight: bold;
 }
-
 
 /* Registration Forms */
 .auth-page {
@@ -734,51 +718,102 @@ body {
 }
 
 .field-error {
-    color: #dc2626;
-    font-size: 13px;
-    margin-top: -8px;
-    margin-bottom: 10px;
-    line-height: 1.5;
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: -8px;
+  margin-bottom: 10px;
+  line-height: 1.5;
 }
 
 .form-error {
-    color: #dc2626;
-    font-size: 13px;
-    margin-top: 5px;
-    margin-bottom: 12px;
-    line-height: 1.5;
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 5px;
+  margin-bottom: 12px;
+  line-height: 1.5;
 }
 
-
-
-/* Temporary dashboard styling */
-.dashboard-page {
-    min-height: 100vh;
-    padding: 40px;
-    background: var(--background-color, #f8fafc);
-    color: var(--text-color, #1e293b);
+/* Forgot Password Link */
+.forgot-password-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -5px;
 }
 
-.dashboard-page h1 {
-    margin-bottom: 15px;
+.forgot-password-row a {
+  color: #d94343;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.dashboard-page p {
-    margin-bottom: 12px;
-    line-height: 1.6;
+.forgot-password-row a:hover {
+  text-decoration: underline;
 }
 
-.dashboard-page button {
-    padding: 10px 22px;
-    margin-top: 15px;
-    border: none;
-    border-radius: 6px;
-    background: #dc2626;
-    color: white;
-    font-weight: 600;
-    cursor: pointer;
+/* OTP Input */
+.otp-input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dddddd;
+  border-radius: 7px;
+  outline: none;
+  font-size: 22px;
+  letter-spacing: 8px;
+  text-align: center;
 }
 
-.dashboard-page button:hover {
-    background: #b91c1c;
+.otp-input:focus {
+  border-color: #d94343;
+  box-shadow: 0 0 0 3px rgba(217, 67, 67, 0.1);
+}
+
+/* Password Hint */
+.password-hint {
+  color: #777777;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 2px;
+}
+
+/* Password Show/Hide Button */
+.password-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: #777777;
+  cursor: pointer;
+}
+
+.password-toggle-btn:hover {
+  color: #d94343;
+}
+
+/* Success Message */
+.success-message {
+  color: #15803d;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+
+/* Link Styled Like Authentication Button */
+.auth-submit-link {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background-color: #d94343;
+  color: #ffffff;
+  border-radius: 7px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.auth-submit-link:hover {
+  background-color: #bd3535;
 }

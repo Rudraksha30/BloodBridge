@@ -13,10 +13,16 @@ export const getMyBloodRequests = async () => {
 };
 
 // Find potential donors for a blood request
-export const getPotentialDonors = async (requestId) => {
+export const getPotentialDonors = async (requestId, radiusKm = 10) => {
   const response = await api.get(
     `/blood-requests/${requestId}/potential-donors`,
+    {
+      params: {
+        radiusKm,
+      },
+    },
   );
+
   return response.data;
 };
 
@@ -25,5 +31,13 @@ export const inviteDonor = async (requestId, donorId) => {
   const response = await api.post(`/blood-requests/${requestId}/invitations`, {
     donorId,
   });
+
+  return response.data;
+};
+
+// Get donor responses for a blood request
+export const getRequestResponses = async (requestId) => {
+  const response = await api.get(`/blood-requests/${requestId}/responses`);
+
   return response.data;
 };

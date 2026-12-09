@@ -17,6 +17,20 @@ function formatDateTime(value) {
   });
 }
 
+function getActiveRequests(allRequests) {
+  const now = new Date();
+
+  return allRequests.filter((request) => {
+    if (!request.requiredBy) {
+      return false;
+    }
+
+    const requiredByDate = new Date(request.requiredBy);
+
+    return !Number.isNaN(requiredByDate.getTime()) && requiredByDate > now;
+  });
+}
+
 function MyBloodRequests() {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -29,7 +43,10 @@ function MyBloodRequests() {
         setError("");
 
         const result = await getMyBloodRequests();
-        setRequests(Array.isArray(result) ? result : []);
+
+        const allRequests = Array.isArray(result) ? result : [];
+
+        setRequests(getActiveRequests(allRequests));
       } catch (err) {
         setError(
           err.response?.data?.message || "Unable to load your blood requests.",
@@ -44,10 +61,10 @@ function MyBloodRequests() {
 
   return (
     <section className="my-blood-requests">
-      <h2>My Blood Requests</h2>
+      <h2>My Active Blood Requests</h2>
 
       <p className="requests-description">
-        View and track the blood requests created by your hospital.
+        View and track the active blood requests created by your hospital.
       </p>
 
       {loading && <p>Loading your blood requests...</p>}
@@ -55,9 +72,7 @@ function MyBloodRequests() {
       {error && <p className="requests-error">{error}</p>}
 
       {!loading && !error && requests.length === 0 && (
-        <p className="no-requests">
-          You haven't created any blood requests yet.
-        </p>
+        <p className="no-requests">No active blood requests at the moment.</p>
       )}
 
       {!loading && !error && requests.length > 0 && (
@@ -111,7 +126,7 @@ function MyBloodRequests() {
       )}
 
       {!loading && !error && requests.length > 0 && (
-        <p className="request-count">Total requests: {requests.length}</p>
+        <p className="request-count">Active requests: {requests.length}</p>
       )}
     </section>
   );

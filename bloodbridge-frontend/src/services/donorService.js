@@ -20,3 +20,18 @@ export const updateDonorAvailability = async (availabilityStatus) => {
 
   return response.data;
 };
+
+// Fetch logged-in donor invitations
+export const getMyInvitations = async () => {
+  const response = await api.get("/donors/invitations");
+  return response.data;
+};
+
+// Update donor invitation response
+export const updateInvitationResponse = async (responseId, responseStatus) => {
+  const response = await api.patch(`/donors/invitations/${responseId}`, {
+    responseStatus,
+  });
+
+  return response.data;
+};

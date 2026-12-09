@@ -2,6 +2,37 @@
   min-width: 160px;
 }
 
+/* Search radius */
+
+.donor-radius-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.donor-radius-control label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+.donor-radius-control select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.donor-radius-control select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Find donors button */
+
 .find-donors-button {
   padding: 9px 13px;
   background: #0d6efd;
@@ -12,10 +43,16 @@
   font-size: 13px;
 }
 
+.find-donors-button:hover:not(:disabled) {
+  background: #0b5ed7;
+}
+
 .find-donors-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* Donor results */
 
 .potential-donors-list {
   margin-top: 18px;
@@ -23,8 +60,30 @@
 }
 
 .potential-donors-list h4 {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
+  font-size: 17px;
 }
+
+/* Donor sections */
+
+.donor-result-section {
+  margin-bottom: 20px;
+}
+
+.donor-result-section h5 {
+  margin-bottom: 5px;
+  font-size: 15px;
+  color: #333;
+}
+
+.donor-section-description {
+  margin-bottom: 12px;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Individual donor card */
 
 .potential-donor-card {
   display: flex;
@@ -35,6 +94,11 @@
   margin-bottom: 12px;
   border: 1px solid #ddd;
   border-radius: 7px;
+  background: #fff;
+}
+
+.potential-donor-card:hover {
+  border-color: #b8c5d6;
 }
 
 .potential-donor-info {
@@ -42,11 +106,15 @@
   flex-direction: column;
   gap: 6px;
   font-size: 13px;
+  color: #444;
 }
 
 .potential-donor-info strong {
   font-size: 15px;
+  color: #222;
 }
+
+/* Notify donor button */
 
 .invite-donor-button {
   padding: 9px 12px;
@@ -56,12 +124,138 @@
   color: white;
   cursor: pointer;
   white-space: nowrap;
+  font-size: 13px;
+}
+
+.invite-donor-button:hover:not(:disabled) {
+  background: #157347;
 }
 
 .invite-donor-button:disabled {
   background: #888;
   cursor: not-allowed;
 }
+
+/* Donor response tracking */
+
+.hospital-responses-section {
+  margin-top: 16px;
+}
+
+.view-responses-button {
+  padding: 9px 13px;
+  background: #495057;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.view-responses-button:hover:not(:disabled) {
+  background: #343a40;
+}
+
+.view-responses-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.hospital-responses-list {
+  margin-top: 18px;
+  min-width: 280px;
+}
+
+.hospital-responses-list h4 {
+  margin-bottom: 14px;
+  font-size: 17px;
+}
+
+.hospital-response-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  background: white;
+}
+
+.hospital-response-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #444;
+  font-size: 13px;
+}
+
+.hospital-response-info strong {
+  color: #222;
+  font-size: 15px;
+}
+
+/* Response status */
+
+.hospital-response-status {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-accepted {
+  background: #d1e7dd;
+  color: #0f5132;
+}
+
+.status-declined {
+  background: #f8d7da;
+  color: #842029;
+}
+
+.status-completed {
+  background: #cfe2ff;
+  color: #084298;
+}
+
+/* Complete donation button */
+
+.complete-donation-button {
+  padding: 10px 13px;
+  background: #198754;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.complete-donation-button:hover:not(:disabled) {
+  background: #157347;
+}
+
+.complete-donation-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.donation-completed-label {
+  color: #198754;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Messages */
 
 .donor-list-error {
   color: #dc3545;
@@ -73,16 +267,34 @@
   font-size: 14px;
 }
 
+/* Important matching information */
+
 .donor-matching-note {
   margin-top: 14px;
+  padding: 10px;
+  border-left: 3px solid #0d6efd;
+  background: #f5f8fc;
   color: #666;
   font-size: 12px;
   line-height: 1.5;
 }
 
+/* Mobile layout */
+
 @media (max-width: 600px) {
-  .potential-donor-card {
+  .donor-radius-control {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .potential-donor-card,
+  .hospital-response-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .invite-donor-button,
+  .complete-donation-button {
+    width: 100%;
   }
 }

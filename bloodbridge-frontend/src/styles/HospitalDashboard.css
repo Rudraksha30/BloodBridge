@@ -1,8 +1,21 @@
+/* HOSPITAL DASHBOARD */
+
 .hospital-dashboard {
   max-width: 1100px;
+  min-height: 100%;
   margin: 30px auto;
   padding: 20px;
+  color: #1e293b;
+  transition: color 0.2s ease;
 }
+
+.hospital-dashboard h1,
+.hospital-dashboard h2,
+.hospital-dashboard h3 {
+  color: #1e293b;
+}
+
+/* HEADER */
 
 .hospital-dashboard-header {
   display: flex;
@@ -17,77 +30,274 @@
 }
 
 .hospital-dashboard-header p {
-  color: #666;
+  color: #64748b;
 }
 
-.hospital-logout {
-  padding: 10px 20px;
-  border: none;
-  border-radius: 6px;
-  background-color: #dc3545;
-  color: white;
-  cursor: pointer;
-}
+/* VERIFICATION */
 
-.hospital-verification-card,
-.hospital-profile-card,
-.hospital-request-card {
-  background: white;
-  border: 1px solid #ddd;
+.hospital-verification-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
   border-radius: 10px;
   padding: 22px;
-  margin-bottom: 22px;
+  margin-bottom: 30px;
 }
 
-.hospital-verification-card h2,
-.hospital-profile-card h2,
-.hospital-request-card h2 {
-  margin-top: 0;
+.verification-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.verification-heading h2 {
+  margin: 0;
+}
+
+.verification-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.verification-status.verified {
+  background: #d1e7dd;
+  color: #146c43;
+}
+
+.verification-status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.verification-status.rejected {
+  background: #f8d7da;
+  color: #b02a37;
+}
+
+.hospital-verification-card p {
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.hospital-rejection-reason {
+  margin-top: 15px;
+  padding: 12px;
+  background: #fff5f5;
+  border-radius: 6px;
+  color: #b02a37 !important;
+}
+
+/* REQUEST OVERVIEW */
+
+.hospital-stats-section {
+  margin-bottom: 35px;
+}
+
+.hospital-section-heading {
   margin-bottom: 20px;
 }
 
-.status-verified {
+.hospital-section-heading h2 {
+  margin-bottom: 7px;
+}
+
+.hospital-section-heading p {
+  color: #64748b;
+  margin: 0;
+}
+
+.hospital-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.hospital-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 20px;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.hospital-stat-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hospital-stat-icon.blue {
+  background: #e7f1ff;
+  color: #0d6efd;
+}
+
+.hospital-stat-icon.red {
+  background: #fce8e8;
+  color: #dc3545;
+}
+
+.hospital-stat-icon.green {
+  background: #e3f4eb;
   color: #198754;
 }
 
-.status-pending {
-  color: #d97706;
+.hospital-stat-icon.orange {
+  background: #fff0df;
+  color: #e67e22;
 }
 
-.hospital-profile-grid {
+.hospital-stat-card p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0 0 7px;
+}
+
+.hospital-stat-card h3 {
+  font-size: 26px;
+  margin: 0;
+  color: #1e293b;
+}
+
+/* QUICK ACTIONS */
+
+.hospital-quick-actions {
+  margin-bottom: 25px;
+}
+
+.hospital-quick-actions h2 {
+  margin-bottom: 18px;
+}
+
+.hospital-action-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  gap: 18px;
 }
 
-.hospital-profile-grid div {
+.hospital-action-card {
   display: flex;
-  flex-direction: column;
-  gap: 7px;
-  overflow-wrap: anywhere;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  color: #dc3545;
+  text-decoration: none;
+  transition: 0.2s ease;
 }
 
-.hospital-profile-grid span {
-  color: #777;
-  font-size: 14px;
+.hospital-action-card:hover {
+  border-color: #dc3545;
+  transform: translateY(-2px);
 }
 
-.hospital-profile-grid strong {
-  color: #222;
-  font-size: 15px;
+.hospital-action-card h3 {
+  color: #1e293b;
+  font-size: 16px;
+  margin: 0 0 6px;
 }
+
+.hospital-action-card p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ERRORS */
 
 .hospital-error {
   color: #dc3545;
 }
 
+/* DARK MODE */
+
+.hospital-layout[data-theme="dark"] .hospital-dashboard {
+  color: #f3f4f6;
+}
+
+.hospital-layout[data-theme="dark"] .hospital-dashboard h1,
+.hospital-layout[data-theme="dark"] .hospital-dashboard h2,
+.hospital-layout[data-theme="dark"] .hospital-dashboard h3 {
+  color: #f3f4f6;
+}
+
+.hospital-layout[data-theme="dark"] .hospital-dashboard-header p,
+.hospital-layout[data-theme="dark"] .hospital-section-heading p {
+  color: #9ca3af;
+}
+
+.hospital-layout[data-theme="dark"] .hospital-verification-card,
+.hospital-layout[data-theme="dark"] .hospital-stat-card,
+.hospital-layout[data-theme="dark"] .hospital-action-card {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.hospital-layout[data-theme="dark"] .hospital-verification-card p,
+.hospital-layout[data-theme="dark"] .hospital-stat-card p,
+.hospital-layout[data-theme="dark"] .hospital-action-card p {
+  color: #9ca3af;
+}
+
+.hospital-layout[data-theme="dark"] .hospital-stat-card h3,
+.hospital-layout[data-theme="dark"] .hospital-action-card h3 {
+  color: #f3f4f6;
+}
+
+.hospital-layout[data-theme="dark"] .hospital-action-card:hover {
+  border-color: #ef4444;
+}
+
+.hospital-layout[data-theme="dark"] .hospital-rejection-reason {
+  background: #451a1a;
+  color: #fecaca !important;
+}
+
+.hospital-layout[data-theme="dark"] .hospital-error {
+  color: #fca5a5;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .hospital-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 600px) {
+  .hospital-dashboard {
+    padding: 15px;
+  }
+
   .hospital-dashboard-header {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .hospital-profile-grid {
+  .hospital-stats-grid,
+  .hospital-action-grid {
     grid-template-columns: 1fr;
+  }
+
+  .verification-heading {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

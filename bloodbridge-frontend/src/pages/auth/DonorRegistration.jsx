@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 
 import LocationSelector from "../../components/common/LocationSelector";
 import { registerDonor } from "../../services/authService";
@@ -25,11 +26,45 @@ function DonorRegistration() {
   const [loading, setLoading] = useState(false);
   const [formError, setFormError] = useState("");
 
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
   const [fieldErrors, setFieldErrors] = useState({
+    fullName: "",
+    email: "",
+    phoneNumber: "",
     password: "",
     confirmPassword: "",
     localityId: "",
   });
+
+  function validateFullName(fullName) {
+    const trimmedName = fullName.trim();
+
+    if (trimmedName.length < 4) {
+      return "Full name must be at least 4 characters.";
+    }
+
+    if (!/^[A-Za-z]+(?:\s+[A-Za-z]+)*$/.test(trimmedName)) {
+      return "Full name can contain only letters and spaces.";
+    }
+
+    return "";
+  }
+
+  function validatePhoneNumber(phoneNumber) {
+    if (!phoneNumber) {
+      return "Phone number is required.";
+    }
+
+    const phonePattern = /^[6-9][0-9]{9}$/;
+
+    if (!phonePattern.test(phoneNumber)) {
+      return "Enter a valid 10-digit Indian mobile number starting with 6–9.";
+    }
+
+    return "";
+  }
 
   function validatePassword(password) {
     const passwordPattern =
@@ -56,6 +91,20 @@ function DonorRegistration() {
 
     setFormError("");
 
+    if (name === "fullName") {
+      setFieldErrors((previousErrors) => ({
+        ...previousErrors,
+        fullName: value ? validateFullName(value) : "",
+      }));
+    }
+
+    if (name === "phoneNumber") {
+      setFieldErrors((previousErrors) => ({
+        ...previousErrors,
+        phoneNumber: value ? validatePhoneNumber(value) : "",
+      }));
+    }
+
     if (name === "password") {
       setFieldErrors((previousErrors) => ({
         ...previousErrors,
@@ -74,6 +123,27 @@ function DonorRegistration() {
           value !== formData.password ? "Passwords do not match." : "",
       }));
     }
+
+    if (name === "email") {
+      setFieldErrors((previousErrors) => ({
+        ...previousErrors,
+        email: "",
+      }));
+    }
+  }
+
+  function handleFullNameBlur() {
+    setFieldErrors((previousErrors) => ({
+      ...previousErrors,
+      fullName: validateFullName(formData.fullName),
+    }));
+  }
+
+  function handlePhoneNumberBlur() {
+    setFieldErrors((previousErrors) => ({
+      ...previousErrors,
+      phoneNumber: validatePhoneNumber(formData.phoneNumber),
+    }));
   }
 
   function handlePasswordBlur() {
@@ -98,6 +168,8 @@ function DonorRegistration() {
 
     setFormError("");
 
+    const fullNameError = validateFullName(formData.fullName);
+    const phoneNumberError = validatePhoneNumber(formData.phoneNumber);
     const passwordError = validatePassword(formData.password);
 
     const confirmPasswordError =
@@ -109,23 +181,31 @@ function DonorRegistration() {
       ? "Please select your locality."
       : "";
 
-    setFieldErrors({
+    setFieldErrors((previousErrors) => ({
+      ...previousErrors,
+      fullName: fullNameError,
+      phoneNumber: phoneNumberError,
       password: passwordError,
       confirmPassword: confirmPasswordError,
       localityId: localityError,
-    });
+    }));
 
-    if (passwordError || confirmPasswordError || localityError) {
+    if (
+      fullNameError ||
+      phoneNumberError ||
+      passwordError ||
+      confirmPasswordError ||
+      localityError
+    ) {
       return;
     }
 
-    // Convert feet and inches into centimetres.
     const heightCm =
       Number(formData.heightFeet) * 30.48 +
       Number(formData.heightInches) * 2.54;
 
     const donorData = {
-      fullName: formData.fullName,
+      fullName: formData.fullName.trim(),
       email: formData.email,
       password: formData.password,
       phoneNumber: formData.phoneNumber,
@@ -144,7 +224,6 @@ function DonorRegistration() {
 
       alert(response.message || "Donor registration successful!");
 
-      // Donors must log in separately after registration.
       navigate("/login");
     } catch (error) {
       const errorMessage =
@@ -152,12 +231,12 @@ function DonorRegistration() {
         error.response?.data?.error ||
         "Donor registration failed. Please try again.";
 
-      // Show duplicate email errors below the email field.
       if (
         errorMessage.toLowerCase().includes("email") ||
         errorMessage.toLowerCase().includes("already exists")
       ) {
         setFormError("");
+
         setFieldErrors((previousErrors) => ({
           ...previousErrors,
           email: errorMessage,
@@ -169,6 +248,26 @@ function DonorRegistration() {
       setLoading(false);
     }
   }
+
+  const passwordToggleStyle = {
+    position: "absolute",
+    right: "12px",
+    top: "50%",
+    transform: "translateY(-50%)",
+    background: "none",
+    border: "none",
+    padding: "4px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    cursor: "pointer",
+    color: "#777",
+  };
+
+  const passwordInputStyle = {
+    width: "100%",
+    paddingRight: "42px",
+  };
 
   return (
     <div className="auth-page">
@@ -188,10 +287,14 @@ function DonorRegistration() {
             name="fullName"
             value={formData.fullName}
             onChange={handleChange}
+            onBlur={handleFullNameBlur}
             maxLength="100"
             placeholder="Enter your full name"
             required
           />
+          {fieldErrors.fullName && (
+            <p className="field-error">{fieldErrors.fullName}</p>
+          )}
 
           <label>Email Address</label>
           <input
@@ -213,37 +316,79 @@ function DonorRegistration() {
             name="phoneNumber"
             value={formData.phoneNumber}
             onChange={handleChange}
-            pattern="[0-9]{10,15}"
-            title="Enter 10 to 15 digits without spaces."
+            onBlur={handlePhoneNumberBlur}
+            maxLength="10"
+            inputMode="numeric"
+            pattern="[6-9][0-9]{9}"
+            title="Enter a valid 10-digit Indian mobile number starting with 6–9."
             placeholder="Enter your phone number"
             required
           />
+          {fieldErrors.phoneNumber && (
+            <p className="field-error">{fieldErrors.phoneNumber}</p>
+          )}
 
           <label>Password</label>
-          <input
-            type="password"
-            name="password"
-            value={formData.password}
-            onChange={handleChange}
-            onBlur={handlePasswordBlur}
-            maxLength="100"
-            placeholder="Create a password"
-            required
-          />
+          <div style={{ position: "relative", width: "100%" }}>
+            <input
+              type={showPassword ? "text" : "password"}
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              onBlur={handlePasswordBlur}
+              maxLength="100"
+              placeholder="Create a password"
+              style={passwordInputStyle}
+              required
+            />
+
+            <button
+              type="button"
+              style={passwordToggleStyle}
+              onClick={() => setShowPassword((previous) => !previous)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              title={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+
           {fieldErrors.password && (
             <p className="field-error">{fieldErrors.password}</p>
           )}
 
           <label>Confirm Password</label>
-          <input
-            type="password"
-            name="confirmPassword"
-            value={formData.confirmPassword}
-            onChange={handleChange}
-            onBlur={handleConfirmPasswordBlur}
-            placeholder="Re-enter your password"
-            required
-          />
+          <div style={{ position: "relative", width: "100%" }}>
+            <input
+              type={showConfirmPassword ? "text" : "password"}
+              name="confirmPassword"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              onBlur={handleConfirmPasswordBlur}
+              placeholder="Re-enter your password"
+              style={passwordInputStyle}
+              required
+            />
+
+            <button
+              type="button"
+              style={passwordToggleStyle}
+              onClick={() => setShowConfirmPassword((previous) => !previous)}
+              aria-label={
+                showConfirmPassword
+                  ? "Hide confirm password"
+                  : "Show confirm password"
+              }
+              title={
+                showConfirmPassword
+                  ? "Hide confirm password"
+                  : "Show confirm password"
+              }
+            >
+              {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+
           {fieldErrors.confirmPassword && (
             <p className="field-error">{fieldErrors.confirmPassword}</p>
           )}

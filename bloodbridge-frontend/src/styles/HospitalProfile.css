@@ -1,0 +1,127 @@
+.hospital-profile-page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hospital-profile-heading {
+  margin-bottom: 25px;
+}
+
+.hospital-profile-heading h1 {
+  margin: 0 0 8px;
+  color: #222;
+}
+
+.hospital-profile-heading p {
+  margin: 0;
+  color: #666;
+}
+
+.hospital-profile-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  margin-bottom: 22px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.hospital-profile-status h3 {
+  margin: 0 0 8px;
+}
+
+.hospital-profile-status p {
+  margin: 0;
+  color: #666;
+  line-height: 1.5;
+}
+
+.hospital-profile-status > span {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hospital-profile-status-verified {
+  background: #e8f5e9;
+  color: #198754;
+}
+
+.hospital-profile-status-pending {
+  background: #fff4df;
+  color: #b7791f;
+}
+
+.hospital-profile-status-rejected {
+  background: #fdeaea;
+  color: #c62828;
+}
+
+.hospital-rejection-reason {
+  padding: 18px;
+  margin-bottom: 22px;
+  border: 1px solid #f1caca;
+  border-radius: 10px;
+  background: #fff5f5;
+  color: #a32020;
+}
+
+.hospital-rejection-reason p {
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
+
+.hospital-profile-card {
+  padding: 22px;
+  margin-bottom: 22px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.hospital-profile-card h2 {
+  margin: 0 0 22px;
+}
+
+.hospital-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.hospital-profile-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+
+.hospital-profile-grid span {
+  color: #777;
+  font-size: 14px;
+}
+
+.hospital-profile-grid strong {
+  color: #222;
+  font-size: 15px;
+}
+
+.hospital-profile-page .hospital-error {
+  color: #dc3545;
+}
+
+@media (max-width: 600px) {
+  .hospital-profile-status {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hospital-profile-grid {
+    grid-template-columns: 1fr;
+  }
+}

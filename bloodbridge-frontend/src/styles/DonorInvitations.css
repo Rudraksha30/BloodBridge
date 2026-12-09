@@ -1,0 +1,227 @@
+.donor-invitations {
+  margin-top: 25px;
+}
+
+.donor-invitations-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.donor-invitations-heading h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.refresh-invitations-button {
+  padding: 8px 14px;
+  background: #0d6efd;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.refresh-invitations-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.invitation-section {
+  margin-bottom: 25px;
+}
+
+.invitation-section > h4 {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.donor-invitation-card {
+  padding: 16px;
+  margin-bottom: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+}
+
+.donor-invitation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.donor-invitation-header h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.invitation-status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.invitation-status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.invitation-status.accepted {
+  background: #d1e7dd;
+  color: #0f5132;
+}
+
+.invitation-status.declined {
+  background: #f8d7da;
+  color: #842029;
+}
+
+.donor-invitation-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.donor-invitation-details p {
+  margin: 0;
+  font-size: 13px;
+  color: #444;
+}
+
+.donor-invitation-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.accept-invitation-button,
+.decline-invitation-button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.accept-invitation-button {
+  background: #198754;
+}
+
+.decline-invitation-button {
+  background: #dc3545;
+}
+
+.accept-invitation-button:disabled,
+.decline-invitation-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.invitation-answered-message {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #555;
+}
+
+.no-invitations {
+  padding: 14px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  color: #666;
+  font-size: 13px;
+}
+
+.invitation-error {
+  color: #dc3545;
+  font-size: 14px;
+}
+
+.invitation-success {
+  color: #198754;
+  font-size: 14px;
+}
+
+.donor-invitation-note {
+  margin-top: 18px;
+  padding: 12px;
+  background: #f5f8fc;
+  border-left: 3px solid #0d6efd;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .donor-invitations-heading {
+    align-items: flex-start;
+  }
+
+  .donor-invitation-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .donor-invitation-actions {
+    flex-direction: column;
+  }
+
+  .accept-invitation-button,
+  .decline-invitation-button {
+    width: 100%;
+  }
+}
+
+/* CALL AND SMS HOSPITAL BUTTONS */
+
+.donor-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.call-hospital-button,
+.sms-hospital-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.call-hospital-button {
+  background-color: #198754;
+  color: #ffffff;
+}
+
+.call-hospital-button:hover {
+  background-color: #157347;
+  color: #ffffff;
+}
+
+.sms-hospital-button {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.sms-hospital-button:hover {
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.contact-number-unavailable {
+  color: #dc3545;
+  font-size: 14px;
+  margin: 8px 0;
+}

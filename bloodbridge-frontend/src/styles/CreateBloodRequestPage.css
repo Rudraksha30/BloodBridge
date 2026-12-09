@@ -1,0 +1,26 @@
+.create-request-page {
+  width: 100%;
+}
+
+.request-access-message {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 24px;
+  margin-top: 20px;
+}
+
+.request-access-message h3 {
+  margin-top: 0;
+  color: #dc3545;
+}
+
+.request-access-message p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.page-error {
+  color: #dc3545;
+  padding: 20px;
+}

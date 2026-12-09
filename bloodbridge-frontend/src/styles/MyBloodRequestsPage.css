@@ -1,0 +1,26 @@
+.my-requests-page {
+  width: 100%;
+}
+
+.my-requests-access-message {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 24px;
+  margin-top: 20px;
+}
+
+.my-requests-access-message h3 {
+  margin-top: 0;
+  color: #dc3545;
+}
+
+.my-requests-access-message p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.my-requests-page-error {
+  color: #dc3545;
+  padding: 20px;
+}
