@@ -5,130 +5,122 @@ import java.time.LocalDate;
 
 public class DonorProfileResponse {
 
-    private Long donorId;
-    private String fullName;
-    private String email;
-    private String phoneNumber;
+	private Long donorId;
+	private String fullName;
+	private String email;
+	private String phoneNumber;
 
-    private LocalDate dateOfBirth;
-    private String bloodGroup;
-    private BigDecimal weightKg;
-    private BigDecimal heightCm;
+	private LocalDate dateOfBirth;
+	private String gender;
+	private String bloodGroup;
+	private BigDecimal weightKg;
+	private BigDecimal heightCm;
 
-    private String localityName;
-    private String cityName;
-    private String stateName;
-    private String countryName;
-    private String pincode;
+	private String localityName;
+	private String cityName;
+	private String stateName;
+	private String countryName;
+	private String pincode;
 
-    private String availabilityStatus;
-    private Integer reliabilityScore;
-    private LocalDate lastDonationDate;
-    private LocalDate temporarilyDeferredUntil;
+	private String availabilityStatus;
+	private Integer reliabilityScore;
+	private LocalDate lastDonationDate;
+	private LocalDate temporarilyDeferredUntil;
 
-    public DonorProfileResponse(
-            Long donorId,
-            String fullName,
-            String email,
-            String phoneNumber,
-            LocalDate dateOfBirth,
-            String bloodGroup,
-            BigDecimal weightKg,
-            BigDecimal heightCm,
-            String localityName,
-            String cityName,
-            String stateName,
-            String countryName,
-            String pincode,
-            String availabilityStatus,
-            Integer reliabilityScore,
-            LocalDate lastDonationDate,
-            LocalDate temporarilyDeferredUntil) {
+	public DonorProfileResponse(Long donorId, String fullName, String email, String phoneNumber, LocalDate dateOfBirth,
+			String gender, String bloodGroup, BigDecimal weightKg, BigDecimal heightCm, String localityName,
+			String cityName, String stateName, String countryName, String pincode, String availabilityStatus,
+			Integer reliabilityScore, LocalDate lastDonationDate, LocalDate temporarilyDeferredUntil) {
 
-        this.donorId = donorId;
-        this.fullName = fullName;
-        this.email = email;
-        this.phoneNumber = phoneNumber;
-        this.dateOfBirth = dateOfBirth;
-        this.bloodGroup = bloodGroup;
-        this.weightKg = weightKg;
-        this.heightCm = heightCm;
-        this.localityName = localityName;
-        this.cityName = cityName;
-        this.stateName = stateName;
-        this.countryName = countryName;
-        this.pincode = pincode;
-        this.availabilityStatus = availabilityStatus;
-        this.reliabilityScore = reliabilityScore;
-        this.lastDonationDate = lastDonationDate;
-        this.temporarilyDeferredUntil = temporarilyDeferredUntil;
-    }
+		this.donorId = donorId;
+		this.fullName = fullName;
+		this.email = email;
+		this.phoneNumber = phoneNumber;
+		this.dateOfBirth = dateOfBirth;
+		this.gender = gender;
+		this.bloodGroup = bloodGroup;
+		this.weightKg = weightKg;
+		this.heightCm = heightCm;
+		this.localityName = localityName;
+		this.cityName = cityName;
+		this.stateName = stateName;
+		this.countryName = countryName;
+		this.pincode = pincode;
+		this.availabilityStatus = availabilityStatus;
+		this.reliabilityScore = reliabilityScore;
+		this.lastDonationDate = lastDonationDate;
+		this.temporarilyDeferredUntil = temporarilyDeferredUntil;
+	}
 
-    public Long getDonorId() {
-        return donorId;
-    }
+	public Long getDonorId() {
+		return donorId;
+	}
 
-    public String getFullName() {
-        return fullName;
-    }
+	public String getFullName() {
+		return fullName;
+	}
 
-    public String getEmail() {
-        return email;
-    }
+	public String getEmail() {
+		return email;
+	}
 
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
+	public String getPhoneNumber() {
+		return phoneNumber;
+	}
 
-    public LocalDate getDateOfBirth() {
-        return dateOfBirth;
-    }
+	public LocalDate getDateOfBirth() {
+		return dateOfBirth;
+	}
 
-    public String getBloodGroup() {
-        return bloodGroup;
-    }
+	public String getGender() {
+		return gender;
+	}
 
-    public BigDecimal getWeightKg() {
-        return weightKg;
-    }
+	public String getBloodGroup() {
+		return bloodGroup;
+	}
 
-    public BigDecimal getHeightCm() {
-        return heightCm;
-    }
+	public BigDecimal getWeightKg() {
+		return weightKg;
+	}
 
-    public String getLocalityName() {
-        return localityName;
-    }
+	public BigDecimal getHeightCm() {
+		return heightCm;
+	}
 
-    public String getCityName() {
-        return cityName;
-    }
+	public String getLocalityName() {
+		return localityName;
+	}
 
-    public String getStateName() {
-        return stateName;
-    }
+	public String getCityName() {
+		return cityName;
+	}
 
-    public String getCountryName() {
-        return countryName;
-    }
+	public String getStateName() {
+		return stateName;
+	}
 
-    public String getPincode() {
-        return pincode;
-    }
+	public String getCountryName() {
+		return countryName;
+	}
 
-    public String getAvailabilityStatus() {
-        return availabilityStatus;
-    }
+	public String getPincode() {
+		return pincode;
+	}
 
-    public Integer getReliabilityScore() {
-        return reliabilityScore;
-    }
+	public String getAvailabilityStatus() {
+		return availabilityStatus;
+	}
 
-    public LocalDate getLastDonationDate() {
-        return lastDonationDate;
-    }
+	public Integer getReliabilityScore() {
+		return reliabilityScore;
+	}
 
-    public LocalDate getTemporarilyDeferredUntil() {
-        return temporarilyDeferredUntil;
-    }
+	public LocalDate getLastDonationDate() {
+		return lastDonationDate;
+	}
+
+	public LocalDate getTemporarilyDeferredUntil() {
+		return temporarilyDeferredUntil;
+	}
 }

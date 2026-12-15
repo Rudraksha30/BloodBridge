@@ -1,3 +1,4 @@
+
 package com.bloodbridge.entity;
 
 import jakarta.persistence.*;
@@ -18,6 +19,9 @@ public class Donor {
 
     @Column(name = "date_of_birth", nullable = false)
     private LocalDate dateOfBirth;
+
+    @Column(name = "gender", length = 10)
+    private String gender;
 
     @Column(name = "blood_group", length = 5, nullable = false)
     private String bloodGroup;
@@ -72,6 +76,14 @@ public class Donor {
 
     public void setDateOfBirth(LocalDate dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
     }
 
     public String getBloodGroup() {

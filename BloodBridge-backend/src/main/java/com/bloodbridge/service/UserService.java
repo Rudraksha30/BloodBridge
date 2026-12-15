@@ -29,137 +29,140 @@ import com.bloodbridge.security.JwtService;
 @Service
 public class UserService {
 
-    private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
-    private final DonorRepository donorRepository;
-    private final HospitalRepository hospitalRepository;
-    private final LocalityRepository localityRepository;
-    private final JwtService jwtService;
+	private final UserRepository userRepository;
+	private final PasswordEncoder passwordEncoder;
+	private final DonorRepository donorRepository;
+	private final HospitalRepository hospitalRepository;
+	private final LocalityRepository localityRepository;
+	private final JwtService jwtService;
 
-    public UserService(UserRepository userRepository, DonorRepository donorRepository,
-            HospitalRepository hospitalRepository, LocalityRepository localityRepository,
-            PasswordEncoder passwordEncoder, JwtService jwtService) {
+	public UserService(UserRepository userRepository, DonorRepository donorRepository,
+			HospitalRepository hospitalRepository, LocalityRepository localityRepository,
+			PasswordEncoder passwordEncoder, JwtService jwtService) {
 
-        this.userRepository = userRepository;
-        this.donorRepository = donorRepository;
-        this.hospitalRepository = hospitalRepository;
-        this.localityRepository = localityRepository;
-        this.passwordEncoder = passwordEncoder;
-        this.jwtService = jwtService;
-    }
+		this.userRepository = userRepository;
+		this.donorRepository = donorRepository;
+		this.hospitalRepository = hospitalRepository;
+		this.localityRepository = localityRepository;
+		this.passwordEncoder = passwordEncoder;
+		this.jwtService = jwtService;
+	}
 
-    // USER LOGIN
-    public AuthResponse login(LoginRequest request) {
+	// USER LOGIN
+	public AuthResponse login(LoginRequest request) {
 
-        User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new InvalidCredentialsException("Invalid email or password"));
+		User user = userRepository.findByEmail(request.getEmail())
+				.orElseThrow(() -> new InvalidCredentialsException("Invalid email or password"));
 
-        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-            throw new InvalidCredentialsException("Invalid email or password");
-        }
+		if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
 
-        if (!"ACTIVE".equals(user.getAccountStatus())) {
-            throw new RuntimeException("Account is not active");
-        }
+			throw new InvalidCredentialsException("Invalid email or password");
+		}
 
-        String token = jwtService.generateToken(user);
+		if (!"ACTIVE".equals(user.getAccountStatus())) {
+			throw new RuntimeException("Account is not active");
+		}
 
-        return new AuthResponse(user.getUserId(), user.getFullName(), user.getEmail(), user.getRole(),
-                "Login successful", token);
-    }
+		String token = jwtService.generateToken(user);
 
-    // DONOR REGISTRATION
-    @Transactional
-    public AuthResponse registerDonor(DonorRegistrationRequest request) {
+		return new AuthResponse(user.getUserId(), user.getFullName(), user.getEmail(), user.getRole(),
+				"Login successful", token);
+	}
 
-        if (userRepository.existsByEmail(request.getEmail())) {
-            throw new DuplicateResourceException("Email is already registered");
-        }
+	// DONOR REGISTRATION
+	@Transactional
+	public AuthResponse registerDonor(DonorRegistrationRequest request) {
 
-        // Find the selected locality
-        Locality locality = localityRepository.findById(request.getLocalityId())
-                .orElseThrow(() -> new EntityNotFoundException("Selected locality was not found"));
+		if (userRepository.existsByEmail(request.getEmail())) {
+			throw new DuplicateResourceException("Email is already registered");
+		}
 
-        // Create user account
-        User user = new User();
-        user.setFullName(request.getFullName());
-        user.setEmail(request.getEmail());
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setPhoneNumber(request.getPhoneNumber());
-        user.setRole("DONOR");
-        user.setAccountStatus("ACTIVE");
+		// Find the selected locality
+		Locality locality = localityRepository.findById(request.getLocalityId())
+				.orElseThrow(() -> new EntityNotFoundException("Selected locality was not found"));
 
-        User savedUser = userRepository.save(user);
+		// Create user account
+		User user = new User();
+		user.setFullName(request.getFullName());
+		user.setEmail(request.getEmail());
+		user.setPassword(passwordEncoder.encode(request.getPassword()));
+		user.setPhoneNumber(request.getPhoneNumber());
+		user.setRole("DONOR");
+		user.setAccountStatus("ACTIVE");
 
-        // Create donor profile
-        Donor donor = new Donor();
-        donor.setUser(savedUser);
-        donor.setDateOfBirth(request.getDateOfBirth());
-        donor.setBloodGroup(request.getBloodGroup());
-        donor.setWeightKg(request.getWeightKg());
-        donor.setHeightCm(request.getHeightCm());
+		User savedUser = userRepository.save(user);
 
-        donor.setLocality(locality);
-        donor.setPincode(request.getPincode());
+		// Create donor profile
+		Donor donor = new Donor();
+		donor.setUser(savedUser);
+		donor.setDateOfBirth(request.getDateOfBirth());
+		donor.setGender(request.getGender());
+		donor.setBloodGroup(request.getBloodGroup());
+		donor.setWeightKg(request.getWeightKg());
+		donor.setHeightCm(request.getHeightCm());
 
-        // Keep the existing location field updated for compatibility
-        donor.setLocation(locality.getLocalityName());
+		donor.setLocality(locality);
+		donor.setPincode(request.getPincode());
 
-        donor.setAvailabilityStatus("UNAVAILABLE");
-        donor.setReliabilityScore(100);
+		// Keep the existing location field updated for compatibility
+		donor.setLocation(locality.getLocalityName());
 
-        donorRepository.save(donor);
+		donor.setAvailabilityStatus("UNAVAILABLE");
+		donor.setReliabilityScore(100);
 
-        return new AuthResponse(savedUser.getUserId(), savedUser.getFullName(), savedUser.getEmail(),
-                savedUser.getRole(), "Donor registration successful");
-    }
+		donorRepository.save(donor);
 
-    // HOSPITAL REGISTRATION
-    @Transactional
-    public AuthResponse registerHospital(HospitalRegistrationRequest request) {
+		return new AuthResponse(savedUser.getUserId(), savedUser.getFullName(), savedUser.getEmail(),
+				savedUser.getRole(), "Donor registration successful");
+	}
 
-        if (userRepository.existsByEmail(request.getEmail())) {
-            throw new DuplicateResourceException("Email is already registered");
-        }
+	// HOSPITAL REGISTRATION
+	@Transactional
+	public AuthResponse registerHospital(HospitalRegistrationRequest request) {
 
-        // Find the selected locality
-        Locality locality = localityRepository.findById(request.getLocalityId())
-                .orElseThrow(() -> new EntityNotFoundException("Selected locality was not found"));
+		if (userRepository.existsByEmail(request.getEmail())) {
+			throw new DuplicateResourceException("Email is already registered");
+		}
 
-        // Create user account
-        User user = new User();
-        user.setFullName(request.getFullName());
-        user.setEmail(request.getEmail());
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setPhoneNumber(request.getPhoneNumber());
-        user.setRole("HOSPITAL");
-        user.setAccountStatus("ACTIVE");
+		// Find the selected locality
+		Locality locality = localityRepository.findById(request.getLocalityId())
+				.orElseThrow(() -> new EntityNotFoundException("Selected locality was not found"));
 
-        User savedUser = userRepository.save(user);
+		// Create user account
+		User user = new User();
+		user.setFullName(request.getFullName());
+		user.setEmail(request.getEmail());
+		user.setPassword(passwordEncoder.encode(request.getPassword()));
+		user.setPhoneNumber(request.getPhoneNumber());
+		user.setRole("HOSPITAL");
+		user.setAccountStatus("ACTIVE");
 
-        // Create hospital profile
-        Hospital hospital = new Hospital();
-        hospital.setUser(savedUser);
-        hospital.setHospitalName(request.getHospitalName());
-        hospital.setRegistrationNumber(request.getRegistrationNumber());
-        hospital.setRegistrationAuthority(request.getRegistrationAuthority());
-        hospital.setHospitalType(request.getHospitalType());
-        hospital.setOfficialEmail(request.getOfficialEmail());
-        hospital.setAddress(request.getAddress());
+		User savedUser = userRepository.save(user);
 
-        hospital.setLocality(locality);
-        hospital.setPincode(request.getPincode());
+		// Create hospital profile
+		Hospital hospital = new Hospital();
+		hospital.setUser(savedUser);
+		hospital.setHospitalName(request.getHospitalName());
+		hospital.setRegistrationNumber(request.getRegistrationNumber());
+		hospital.setRegistrationAuthority(request.getRegistrationAuthority());
+		hospital.setHospitalType(request.getHospitalType());
+		hospital.setOfficialEmail(request.getOfficialEmail());
+		hospital.setAddress(request.getAddress());
 
-        // Keep existing city and state fields updated from the selected locality
-        hospital.setCity(locality.getCity().getCityName());
-        hospital.setState(locality.getCity().getState().getStateName());
+		hospital.setLocality(locality);
+		hospital.setPincode(request.getPincode());
 
-        hospital.setVerificationDocument(request.getVerificationDocument());
-        hospital.setVerificationStatus("PENDING");
+		// Keep existing city and state fields updated
+		// from the selected locality
+		hospital.setCity(locality.getCity().getCityName());
+		hospital.setState(locality.getCity().getState().getStateName());
 
-        hospitalRepository.save(hospital);
+		hospital.setVerificationDocument(request.getVerificationDocument());
+		hospital.setVerificationStatus("PENDING");
 
-        return new AuthResponse(savedUser.getUserId(), savedUser.getFullName(), savedUser.getEmail(),
-                savedUser.getRole(), "Hospital registration successful. Awaiting admin verification");
-    }
+		hospitalRepository.save(hospital);
+
+		return new AuthResponse(savedUser.getUserId(), savedUser.getFullName(), savedUser.getEmail(),
+				savedUser.getRole(), "Hospital registration successful. Awaiting admin verification");
+	}
 }

@@ -12,144 +12,155 @@ import jakarta.validation.constraints.Size;
 
 public class DonorRegistrationRequest {
 
-    // Common account details
+	// Common account details
 
-    @NotBlank
-    @Size(max = 100)
-    private String fullName;
+	@NotBlank
+	@Size(max = 100)
+	private String fullName;
 
-    @NotBlank
-    @Email
-    @Size(max = 150)
-    private String email;
+	@NotBlank
+	@Email
+	@Size(max = 150)
+	private String email;
 
-    @NotBlank
-    @Size(min = 8, max = 100)
-    @Pattern(
-        regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9])(?!.*\\s).{8,100}$"
-    )
-    private String password;
+	@NotBlank
+	@Size(min = 8, max = 100)
+	@Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9])(?!.*\\s).{8,100}$")
+	private String password;
 
-    @NotBlank
-    @Pattern(regexp = "^[0-9]{10,15}$")
-    private String phoneNumber;
+	@NotBlank
+	@Pattern(regexp = "^[0-9]{10,15}$")
+	private String phoneNumber;
 
-    // Donor profile details
+	// Donor profile details
 
-    @NotNull
-    private LocalDate dateOfBirth;
+	@NotNull
+	private LocalDate dateOfBirth;
 
-    @NotBlank
-    @Pattern(regexp = "A\\+|A-|B\\+|B-|AB\\+|AB-|O\\+|O-")
-    private String bloodGroup;
+	@NotBlank
+	@Pattern(regexp = "MALE|FEMALE|OTHER")
+	private String gender;
 
-    @NotNull
-    @DecimalMin("0.01")
-    private BigDecimal weightKg;
+	@NotBlank
+	@Pattern(regexp = "A\\+|A-|B\\+|B-|AB\\+|AB-|O\\+|O-")
+	private String bloodGroup;
 
-    @NotNull
-    @DecimalMin("0.01")
-    private BigDecimal heightCm;
+	@NotNull
+	@DecimalMin("0.01")
+	private BigDecimal weightKg;
 
-    // Location details
+	@NotNull
+	@DecimalMin("0.01")
+	private BigDecimal heightCm;
 
-    @NotNull
-    private Long localityId;
+	// Location details
 
-    @Pattern(regexp = "^$|^[0-9]{6}$")
-    private String pincode;
+	@NotNull
+	private Long localityId;
 
-    // Retained temporarily for compatibility with existing code
-    @Size(max = 255)
-    private String location;
+	@Pattern(regexp = "^$|^[0-9]{6}$")
+	private String pincode;
 
-    // Getters and setters
+	// Retained temporarily for compatibility with existing code
 
-    public String getFullName() {
-        return fullName;
-    }
+	@Size(max = 255)
+	private String location;
 
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
-    }
+	// Getters and setters
 
-    public String getEmail() {
-        return email;
-    }
+	public String getFullName() {
+		return fullName;
+	}
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
+	public void setFullName(String fullName) {
+		this.fullName = fullName;
+	}
 
-    public String getPassword() {
-        return password;
-    }
+	public String getEmail() {
+		return email;
+	}
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
+	public void setEmail(String email) {
+		this.email = email;
+	}
 
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
+	public String getPassword() {
+		return password;
+	}
 
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
+	public void setPassword(String password) {
+		this.password = password;
+	}
 
-    public LocalDate getDateOfBirth() {
-        return dateOfBirth;
-    }
+	public String getPhoneNumber() {
+		return phoneNumber;
+	}
 
-    public void setDateOfBirth(LocalDate dateOfBirth) {
-        this.dateOfBirth = dateOfBirth;
-    }
+	public void setPhoneNumber(String phoneNumber) {
+		this.phoneNumber = phoneNumber;
+	}
 
-    public String getBloodGroup() {
-        return bloodGroup;
-    }
+	public LocalDate getDateOfBirth() {
+		return dateOfBirth;
+	}
 
-    public void setBloodGroup(String bloodGroup) {
-        this.bloodGroup = bloodGroup;
-    }
+	public void setDateOfBirth(LocalDate dateOfBirth) {
+		this.dateOfBirth = dateOfBirth;
+	}
 
-    public BigDecimal getWeightKg() {
-        return weightKg;
-    }
+	public String getGender() {
+		return gender;
+	}
 
-    public void setWeightKg(BigDecimal weightKg) {
-        this.weightKg = weightKg;
-    }
+	public void setGender(String gender) {
+		this.gender = gender;
+	}
 
-    public BigDecimal getHeightCm() {
-        return heightCm;
-    }
+	public String getBloodGroup() {
+		return bloodGroup;
+	}
 
-    public void setHeightCm(BigDecimal heightCm) {
-        this.heightCm = heightCm;
-    }
+	public void setBloodGroup(String bloodGroup) {
+		this.bloodGroup = bloodGroup;
+	}
 
-    public Long getLocalityId() {
-        return localityId;
-    }
+	public BigDecimal getWeightKg() {
+		return weightKg;
+	}
 
-    public void setLocalityId(Long localityId) {
-        this.localityId = localityId;
-    }
+	public void setWeightKg(BigDecimal weightKg) {
+		this.weightKg = weightKg;
+	}
 
-    public String getPincode() {
-        return pincode;
-    }
+	public BigDecimal getHeightCm() {
+		return heightCm;
+	}
 
-    public void setPincode(String pincode) {
-        this.pincode = pincode;
-    }
+	public void setHeightCm(BigDecimal heightCm) {
+		this.heightCm = heightCm;
+	}
 
-    public String getLocation() {
-        return location;
-    }
+	public Long getLocalityId() {
+		return localityId;
+	}
 
-    public void setLocation(String location) {
-        this.location = location;
-    }
+	public void setLocalityId(Long localityId) {
+		this.localityId = localityId;
+	}
+
+	public String getPincode() {
+		return pincode;
+	}
+
+	public void setPincode(String pincode) {
+		this.pincode = pincode;
+	}
+
+	public String getLocation() {
+		return location;
+	}
+
+	public void setLocation(String location) {
+		this.location = location;
+	}
 }

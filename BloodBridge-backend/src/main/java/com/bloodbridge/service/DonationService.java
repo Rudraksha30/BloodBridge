@@ -101,6 +101,15 @@ public class DonationService {
 
 		LocalDate donationDate = LocalDate.now();
 
+		// Prevent completion when an existing restriction is still active.
+		LocalDate existingDeferredUntil = donor.getTemporarilyDeferredUntil();
+
+		if (existingDeferredUntil != null && existingDeferredUntil.isAfter(donationDate)) {
+
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+					"This donor is currently within a temporary donation restriction period.");
+		}
+
 		// Create the verified BloodBridge donation.
 		Donation donation = new Donation();
 
@@ -147,6 +156,19 @@ public class DonationService {
 
 		donor.setReliabilityScore(newScore);
 		donor.setLastDonationDate(donationDate);
+
+		// Apply automatic donation restriction based on registered gender.
+		if ("MALE".equalsIgnoreCase(donor.getGender())) {
+
+			donor.setTemporarilyDeferredUntil(donationDate.plusDays(90));
+
+		} else if ("FEMALE".equalsIgnoreCase(donor.getGender())) {
+
+			donor.setTemporarilyDeferredUntil(donationDate.plusDays(120));
+		}
+
+		// OTHER donors do not receive an automatic gender-based restriction.
+		// Any existing restriction is preserved.
 
 		// Record score history only if the score actually changes.
 		if (pointsAdded > 0) {

@@ -15,6 +15,7 @@ function DonorRegistration() {
     confirmPassword: "",
     phoneNumber: "",
     dateOfBirth: "",
+    gender: "",
     bloodGroup: "",
     weightKg: "",
     heightFeet: "",
@@ -210,6 +211,7 @@ function DonorRegistration() {
       password: formData.password,
       phoneNumber: formData.phoneNumber,
       dateOfBirth: formData.dateOfBirth,
+      gender: formData.gender,
       bloodGroup: formData.bloodGroup,
       weightKg: Number(formData.weightKg),
       heightCm: Number(heightCm.toFixed(2)),
@@ -404,6 +406,19 @@ function DonorRegistration() {
             max={new Date().toISOString().split("T")[0]}
             required
           />
+
+          <label>Gender</label>
+          <select
+            name="gender"
+            value={formData.gender}
+            onChange={handleChange}
+            required
+          >
+            <option value="">Select gender</option>
+            <option value="MALE">Male</option>
+            <option value="FEMALE">Female</option>
+            <option value="OTHER">Other</option>
+          </select>
 
           <label>Blood Group</label>
           <select

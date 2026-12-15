@@ -1,6 +1,11 @@
-full name validation only contain character and atleast 3 character
+full name validation only contain character and at least 3 character
 phone no. 10 digit only with Indian validation
 show/hide password
 Reset Password
 blood donation slot.
 if donor not available after approving the request - can give call or message to the hospital.
+
+
+
+donor flow, work on donor with location and restriction after donation done.
+work on location and notify donor is removed and added email and in-app notification and look for 
